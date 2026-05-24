@@ -1,10 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "TOEIC Part5 トレーニング",
   description: "TOEIC Part5 の文法問題を練習するアプリ",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "TOEIC Part5",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#2563eb",
 };
 
 export default function RootLayout({

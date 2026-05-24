@@ -1,13 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { clearAllData, getTargetLevel, setTargetLevel, type TargetLevel } from "@/lib/storage";
+import { useRef, useState, useEffect } from "react";
+import {
+  clearAllData,
+  exportAllData,
+  importAllData,
+  getTargetLevel,
+  setTargetLevel,
+  type TargetLevel,
+} from "@/lib/storage";
 
 const LEVELS: TargetLevel[] = [450, 600, 700, 800];
 
 export default function SettingsPage() {
   const [message, setMessage] = useState("");
   const [targetLevel, setTargetLevelState] = useState<TargetLevel>(600);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setTargetLevelState(getTargetLevel());
@@ -26,6 +34,42 @@ export default function SettingsPage() {
       setTargetLevelState(600);
       setMessage("データをリセットしました。");
     }
+  };
+
+  const handleExport = () => {
+    const data = exportAllData();
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const today = new Date().toISOString().slice(0, 10);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `toeic-app-backup-${today}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setMessage("エクスポートしました。");
+    setTimeout(() => setMessage(""), 2000);
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target?.result as string);
+        if (!window.confirm("現在のデータを上書きしてインポートしますか?")) return;
+        importAllData(data);
+        setMessage("インポートしました。ページをリロードします。");
+        setTimeout(() => window.location.reload(), 1000);
+      } catch {
+        setMessage("ファイルの読み込みに失敗しました。");
+        setTimeout(() => setMessage(""), 3000);
+      }
+    };
+    reader.readAsText(file);
+    // reset so same file can be re-selected
+    e.target.value = "";
   };
 
   return (
@@ -51,6 +95,37 @@ export default function SettingsPage() {
               {lv}
             </button>
           ))}
+        </div>
+        {message && (
+          <p className="text-sm text-green-600 font-medium">{message}</p>
+        )}
+      </div>
+
+      <div className="rounded-lg border border-gray-200 bg-white p-6 space-y-4">
+        <h2 className="font-semibold text-gray-800">バックアップ</h2>
+        <p className="text-sm text-gray-600">
+          学習データをJSONファイルにエクスポート・インポートできます。
+        </p>
+        <div className="flex gap-3 flex-wrap">
+          <button
+            onClick={handleExport}
+            className="rounded-lg bg-blue-600 px-6 py-2 text-white font-semibold hover:bg-blue-700 transition-colors"
+          >
+            エクスポート
+          </button>
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            className="rounded-lg border border-gray-300 px-6 py-2 text-gray-700 font-semibold hover:bg-gray-50 transition-colors"
+          >
+            インポート
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={handleImport}
+          />
         </div>
         {message && (
           <p className="text-sm text-green-600 font-medium">{message}</p>

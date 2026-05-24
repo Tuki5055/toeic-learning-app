@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TOEIC Part 5 トレーニング
 
-## Getting Started
+TOEIC Part 5（文法・語彙）の問題を繰り返し練習するための PWA アプリです。
 
-First, run the development server:
+## 機能
+
+- 100 問の Part 5 問題（品詞・時制・前置詞・接続詞・関係詞・語彙）
+- 目標レベル設定（450 / 600 / 700 / 800）に合わせた出題
+- 間違えた問題は復習リストに追加、2 回連続正解で削除
+- 日別学習履歴・連続学習ストリーク・週間サマリー
+- 全データ LocalStorage 保存（アカウント不要）
+- エクスポート / インポートによるバックアップ
+- PWA 対応（iPad / iPhone ホーム画面追加可能）
+
+---
+
+## ローカルで起動する
 
 ```bash
+cd toeic-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ビルド & 本番確認
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Vercel へデプロイ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. [vercel.com](https://vercel.com) にサインイン
+2. **Add New Project** → このリポジトリをインポート
+3. Framework Preset: **Next.js** のまま Deploy
 
-## Deploy on Vercel
+環境変数・データベースは不要です。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## iPad / iPhone のホーム画面に追加（PWA）
+
+1. Safari でアプリの URL を開く
+2. 共有ボタン（□↑）をタップ
+3. **「ホーム画面に追加」** をタップ → 追加
+
+ホーム画面からアイコンで起動すると、スタンドアロンアプリとして動作します。
+
+---
+
+## データのバックアップと復元
+
+学習データはすべてブラウザの LocalStorage に保存されています。
+ブラウザのキャッシュクリアやデバイス変更の前にバックアップを取ってください。
+
+**エクスポート（バックアップ）**
+1. アプリの **設定** ページを開く
+2. **エクスポート** ボタンをクリック
+3. `toeic-app-backup-YYYY-MM-DD.json` がダウンロードされます
+
+**インポート（復元）**
+1. 設定ページの **インポート** ボタンをクリック
+2. バックアップファイルを選択
+3. 確認ダイアログで **OK** → 自動リロード
+
+> **注意**: LocalStorage はブラウザ・デバイスごとに独立しています。
+> 別のブラウザやデバイスで使い始める場合は、エクスポートしたファイルをインポートしてください。
+
+---
+
+## 技術スタック
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- LocalStorage（サーバー・DB なし）

@@ -253,3 +253,32 @@ export function clearAllData(): void {
   localStorage.removeItem(DAILY_KEY);
   localStorage.removeItem(REVIEW_STREAKS_KEY);
 }
+
+// ── エクスポート / インポート ──────────────────────
+
+const BACKUP_KEYS = [
+  STORAGE_KEY,
+  SETTINGS_KEY,
+  HISTORY_KEY,
+  DAILY_KEY,
+  REVIEW_STREAKS_KEY,
+] as const;
+
+export function exportAllData(): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const key of BACKUP_KEYS) {
+    const raw = localStorage.getItem(key);
+    result[key] = raw ? JSON.parse(raw) : null;
+  }
+  return result;
+}
+
+export function importAllData(data: Record<string, unknown>): void {
+  for (const key of BACKUP_KEYS) {
+    if (data[key] !== undefined && data[key] !== null) {
+      localStorage.setItem(key, JSON.stringify(data[key]));
+    } else {
+      localStorage.removeItem(key);
+    }
+  }
+}
