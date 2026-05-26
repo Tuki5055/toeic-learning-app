@@ -1,4 +1,4 @@
-# TOEIC Part 5 トレーニング
+# Natsuki TOEIC Trainer
 
 TOEIC Part 5（文法・語彙）の問題を繰り返し練習するための PWA アプリです。
 

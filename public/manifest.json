@@ -1,6 +1,6 @@
 {
-  "name": "TOEIC Part 5 Trainer",
-  "short_name": "TOEIC P5",
+  "name": "Natsuki TOEIC Trainer",
+  "short_name": "TOEIC",
   "description": "TOEIC Part5 の文法問題を練習するアプリ",
   "start_url": "/",
   "display": "standalone",
